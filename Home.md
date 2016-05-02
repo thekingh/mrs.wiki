@@ -10,19 +10,19 @@ Robot Description
 
 A modular robot is, at the most basic level, composed of units with side length m and arms extending from each side of length m/2. These arms can extend or retract and connect to neighboring units. When an arm is extended and connected to a neighboring unit, this is a length m connection.
 
-![](http://imgur.com/nVsNplA)
+![](http://i.imgur.com/nVsNplA.png)
 
 _Unit block representation_
 
 The robots are broken into modules, which consist of n\*n units, and perform certain macro movements, such as sliding. The interior connections between units in the module, when expanded have the same length as an individual module.
 
-![](http://imgur.com/73ODAWm)![](http://imgur.com/vZxwT1S)
+![](http://i.imgur.com/73ODAWm.png)![](http://i.imgur.com/vZxwT1S.png)
 
 _Expanded and contracted 2\*2 robot modules_
 
 A robot can most easily be thought about of as a collection of modules, which through macro motions can reconfigure into another robot. The modules are a way of abstraction that also allow for moves to be defined on those modules.
 
-![](http://imgur.com/PndYW3O)![](http://imgur.com/BhiTBxd)
+![](http://i.imgur.com/PndYW3O.png)![](http://i.imgur.com/BhiTBxd.png)
 
 _Small robot made up of 3 (2\*2) modules. and a module view of the robot, which abstracts away the units._
 
@@ -50,7 +50,7 @@ The primary representation is the Graph, but the Grid proves useful for finding 
 
 **Abstract Robot Representation**
 
-![](http://imgur.com/d2TBVqK)
+![](http://i.imgur.com/d2TBVqK.png)
 
 Pictured above is the basic class structure that represents the Robot and how Algorithms interact with the Units and Modules. Each Algorithm modifies the Robot through basic operations like connections, disconnections, contractions, and extensions between Modules or Units.
 
@@ -68,19 +68,19 @@ Overview
 
 Robot reconfiguration is most easily reasoned about and represented by macro movements at the Module level. For example, abstracting the units to the Module level:
 
-![](http://imgur.com/kTilqHA)![](http://imgur.com/E73Ncpw)
+![](http://i.imgur.com/kTilqHA.png)![](http://i.imgur.com/E73Ncpw.png)
 
 In this case the top Module can slide to the right using a constant number of moves. The moves consist of expansions and connections/disconnections of unit arms in the Module.
 
 In a robot with many modules, when possible macro motions will be run in parallel. Imagine a robot with a Module at one side that needs to slide down while one on the other side slides up. These movements need to be represented in parallel.
 
-![](http://imgur.com/tNUPoRf)
+![](http://i.imgur.com/tNUPoRf.png)
 
 In this image, modules 10 and 15 could both be slid left in parallel, given their position.
 
 At a smaller level, macro motions consist of a series of parallel arm movements and connections of Units within Modules, and thus also need to represented as such. Looking at a slide, for example, it may consist of s1, s2, and s3 (all sub parts of the move that can be executed in parallel and should be rendered as such in the visualization), where s1 involves contracting the bottom two modules, s2 attaches the right edge of the top module to the right most bottom and disconnects the left edge, then s3 expands the bottom. Then half the slide has been performed.
 
-![](http://imgur.com/LnOqo8W)
+![](http://i.imgur.com/LnOqo8W.png)
 
 The image is from a paper from our sponsor, Greg Aloupis, that shows some of the steps of a Slide macro motion, at the Unit level, on an expanded and contracted robot. This illustration is just to provide a better idea of some of the sub steps of motions and how the sub steps can be parallelized.
 
