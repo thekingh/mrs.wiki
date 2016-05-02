@@ -1,12 +1,12 @@
-**MRS: Visualizer Design Doc**
+***MRS: Visualizer Design Doc***
 
 **Introduction**
 
-Problem Statement
+*Problem Statement*
 
 Our goal is to produce a 2-D visualization of the efficient reconfiguration of modular robots. Given a source robot, S, we will animate, at the unit level, the transformation to a target robot, T, shape.
 
-Robot Description
+*Robot Description*
 
 A modular robot is, at the most basic level, composed of units with side length m and arms extending from each side of length m/2. These arms can extend or retract and connect to neighboring units. When an arm is extended and connected to a neighboring unit, this is a length m connection.
 
@@ -28,11 +28,11 @@ _Small robot made up of 3 (2\*2) modules. and a module view of the robot, which 
 
 **Visualizer Overview**
 
-Technology
+*Technology*
 
 The visualizer will be built using Processing, which gives easy 2-D representation of the shapes we need, giving more time to focus on the robot algorithms, not managing visualizations
 
-Model/View
+*Model/View*
 
 We have chosen to separate the model and the view of the robot, taking Processing out of the representation of the robot. The model will contain all of the logic for the representation of the robot, it's units, modules, and potential movements, as well as reconfiguration algorithms.
 
@@ -40,7 +40,7 @@ We have chosen to separate the model and the view of the robot, taking Processin
 
 **Representation**
 
-Overview
+*Overview*
 
 We use both a spatial and relational representation of the robot (relative to both Modules and Units).  We represent these Modules and Units as subclasses of a Node class, and we use an edge between two nodes to allow a Graph of both Units and Modules.
 
@@ -64,7 +64,7 @@ A State instance can be created from this UnitGrid, which is a JSON representati
 
 **Movements/Parallelization**
 
-Overview
+*Overview*
 
 Robot reconfiguration is most easily reasoned about and represented by macro movements at the Module level. For example, abstracting the units to the Module level:
 
@@ -110,72 +110,72 @@ The Slide is an implementation of a Movement, which modifies the Robot through f
 
 Below we will provide a brief outline of the structure of packages and classes in the model. It is broken into three different packages:
 
-1. 1.)ralgorithm: contains classes that directly relate to reconfiguration of the robot (i.e. Movements or Algorithms)
-2. 2.)rgraph: classes that relate to the representation of the robot (i.e. Graphs and Grids)
-3. 3.)rutils: utility classes for the model (i.e. Coordinate)
+1. ralgorithm: contains classes that directly relate to reconfiguration of the robot (i.e. Movements or Algorithms)
+2. rgraph: classes that relate to the representation of the robot (i.e. Graphs and Grids)
+3. rutils: utility classes for the model (i.e. Coordinate)
 
 The macro motions and algorithms discussed and implemented were defined by Aloupis, et. Al.
 
 **ralgorithm**
 
-Algorithm
+*Algorithm*
 
 -Abstract class, which defines a reconfiguration algorithm or a major movement within a robot. Can be made up of subalgorithms or ParallelMoves and runs by always determining the next set of moves which should be run and then running them.
 
-CombToLine
+*CombToLine*
 
 -Extends an algorithm and transforms a fully combed Robot (i.e. all possible pieces have slid down as far as possible), and uses the ExpandedOneTunnel to move all Units into a single line.
 
-Combing
+*Combing*
 
 -Transforms a source Robot, s, into a target robot, T using the combing algorithm, created by Greg Aloupis, et. Al.
 
-ConnectAll
+*ConnectAll*
 
 -Implementation of a Movement. Connects all Units and Modules within a unit distance of each other. Normally used after a series of movements because they may bring connectable pieces close together.
 
-ContractAll
+*ContractAll*
 
 -Implementation of a Movement that contracts all arms in the Robot to create a tightly packed Robot.
 
-Elevator
+*Elevator*
 
 -Implementation of a Movement. Defines a complex macro motion in which a "bridge" spanning two "towers" can be moved along the towers in constant time.
 
-ExpandAll
+*ExpandAll*
 
 -Implementation of a Movement that expands all of the Unit arms in the Robot.
 
-ExpandedOneTunnel
+*ExpandedOneTunnel*
 
 -Implementation of a movement that "tunnels" a Module through other Modules following a one turn path to end up in a new location.
 
-MakeTunnel
+*MakeTunnel*
 
 -Implementation of a movement that creates a disconnection of Modules in a certain direction so that the Modules may be moved relative to the root of the tunnel without breaking the Robot.
 
 
-Melt
+*Melt*
 
 -Extends the algorithm class with the melting part of the combing algorithm, where all of the Modules are slid down as far as possible in their column. The end result of this is a fully melted, or "combed" shape.
 
-Movement
+*Movement*
 
 -Interface for which to define macro motions, requiring a step() and finalize() method.
 
-ParallelMove
+*ParallelMove*
 
 -Allows for a list of Movements to be run in parallel, each step of a ParallelMove consists of a step of all of the Movements in the ParallelMove. This allows multiple Slides, for example, to be run in different parts of the Robot at the same time.
 
-Slide
+*Slide*
 
 -Implementation of a Movement that allows one module to slide in some direction relative to two others.
 
-Staircase
+*Staircase*
 
 -Implementation of a movement that transforms a m\*n rectangle of modules into and n\*m rectangle.
 
-Wall
+*Wall*
 
 -Representation of a row of modules that can be moved down through the Robot, as blocks that can slide with the wall do. This makes up a key component of the melting algorithm.
 
@@ -183,60 +183,60 @@ Wall
 
 **rgraph**
 
-Edge
+*Edge*
 
 -A connection between two Nodes that can have some length to it, either expanded or contracted.
 
-Graph
+*Graph*
 
 -A graph is a collection of Nodes and Edges (connection between the nodes), allowing us to represent both a graph of Modules and one of Units. The relational representation allows for the quick movement of edges and reconfiguration of modules and edges.
 
-Grid
+*Grid*
 
 -The Grid is a spatial representation containing a width and a height and a 2d grid of Objects that makes use of Inheritance to print properly. We also use this Grid to find Modules that are close enough together to find a potential edge between or to determine relative location of Nodes quickly
 
 
-GridObject
+*GridObject*
 
 -A grid object combines an Object, which will be either a Node (Unit/Module) or an Edge and its Coordinate position, where it will be stored in the Grid and drawn.
 
-Node
+*Node*
 
 -Can be thought of as a Graph object. The Node is an abstract class that will be representative of either a unit or a module in the robot. The node has a constant number of Edges (in this case 4, one on each side of the square), which can be added to the Node in any direction.
 
-Unit
+*Unit*
 
 -A Unit extends a Node and represents the most basic building blocks of the robot. It just uses the four Edge connections from the nodes to represent the connections to potential neighboring Units.
 
-Module
+*Module*
 
 -A Module also extends a Node and therefore can have connections between neighboring modules. It has it's four units contained in the representation and a set of the interior edges (those that don't connect to other modules) between the Units. A module also has the ability to enclose another Module within itself.
 
 
-Robot
+*Robot*
 
 -A robot combines all representations of the Robot, including a UnitGraph, a ModuleGraph, a UnitGrid, and a ModuleGrid. The ModuleGraph and UnitGraph are constant representations, where the others are updated and created relative to it.
 
-State
+*State*
 
 -Represents a snapshot state of the Robot by capturing locations and objects at those locations, and can be exported to JSON.
 
 **rutils**
 
-Coordinate
+*Coordinate*
 
 -A pair of integers that represents a Cartesian location
 
-Direction
+*Direction*
 
 -Static class, which allows for operations on an integer direction, such as opposite, left, or right.
 
-Pair
+*Pair*
 
 -A pair of objects
 
 
-RobotStats
+*RobotStats*
 
 -A debug class that prints out some statistics about the number of connections and edge types in a Robot
 
