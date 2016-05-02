@@ -120,67 +120,64 @@ The macro motions and algorithms discussed and implemented were defined by Aloup
 
 Algorithm
 
-Abstract class, which defines a reconfiguration algorithm or a major movement within a robot. Can be made up of subalgorithms or ParallelMoves and runs by always determining the next set of moves which should be run and then running them.
+-Abstract class, which defines a reconfiguration algorithm or a major movement within a robot. Can be made up of subalgorithms or ParallelMoves and runs by always determining the next set of moves which should be run and then running them.
 
 CombToLine
 
-Extends an algorithm and transforms a fully combed Robot (i.e. all possible pieces have slid down as far as possible), and uses the ExpandedOneTunnel to move all Units into a single line.
+-Extends an algorithm and transforms a fully combed Robot (i.e. all possible pieces have slid down as far as possible), and uses the ExpandedOneTunnel to move all Units into a single line.
 
 Combing
 
-Transforms a source Robot, s, into a target robot, T using the combing algorithm, created by Greg Aloupis, et. Al.
+-Transforms a source Robot, s, into a target robot, T using the combing algorithm, created by Greg Aloupis, et. Al.
 
 ConnectAll
 
-Implementation of a Movement. Connects all Units and Modules within a unit distance of each other. Normally used after a series of movements because they may bring connectable pieces close together.
+-Implementation of a Movement. Connects all Units and Modules within a unit distance of each other. Normally used after a series of movements because they may bring connectable pieces close together.
 
 ContractAll
 
-Implementation of a Movement that contracts all arms in the Robot to create a tightly packed Robot.
+-Implementation of a Movement that contracts all arms in the Robot to create a tightly packed Robot.
 
 Elevator
 
-Implementation of a Movement. Defines a complex macro motion in which a "bridge" spanning two "towers" can be moved along the towers in constant time.
+-Implementation of a Movement. Defines a complex macro motion in which a "bridge" spanning two "towers" can be moved along the towers in constant time.
 
 ExpandAll
 
- Implementation of a Movement that expands all of the Unit arms in the Robot.
+-Implementation of a Movement that expands all of the Unit arms in the Robot.
 
 ExpandedOneTunnel
 
-Implementation of a movement that "tunnels" a Module through other Modules following a one turn path to end up in a new location.
+-Implementation of a movement that "tunnels" a Module through other Modules following a one turn path to end up in a new location.
 
 MakeTunnel
 
-Implementation of a movement that creates a disconnection of Modules in a certain direction so that the Modules may be moved relative to the root of the tunnel without breaking the Robot.
-
-
-
+-Implementation of a movement that creates a disconnection of Modules in a certain direction so that the Modules may be moved relative to the root of the tunnel without breaking the Robot.
 
 
 Melt
 
-Extends the algorithm class with the melting part of the combing algorithm, where all of the Modules are slid down as far as possible in their column. The end result of this is a fully melted, or "combed" shape.
+-Extends the algorithm class with the melting part of the combing algorithm, where all of the Modules are slid down as far as possible in their column. The end result of this is a fully melted, or "combed" shape.
 
 Movement
 
- Interface for which to define macro motions, requiring a step() and finalize() method.
+-Interface for which to define macro motions, requiring a step() and finalize() method.
 
 ParallelMove
 
-Allows for a list of Movements to be run in parallel, each step of a ParallelMove consists of a step of all of the Movements in the ParallelMove. This allows multiple Slides, for example, to be run in different parts of the Robot at the same time.
+-Allows for a list of Movements to be run in parallel, each step of a ParallelMove consists of a step of all of the Movements in the ParallelMove. This allows multiple Slides, for example, to be run in different parts of the Robot at the same time.
 
 Slide
 
-Implementation of a Movement that allows one module to slide in some direction relative to two others.
+-Implementation of a Movement that allows one module to slide in some direction relative to two others.
 
 Staircase
 
-Implementation of a movement that transforms a m\*n rectangle of modules into and n\*m rectangle.
+-Implementation of a movement that transforms a m\*n rectangle of modules into and n\*m rectangle.
 
 Wall
 
-Representation of a row of modules that can be moved down through the Robot, as blocks that can slide with the wall do. This makes up a key component of the melting algorithm.
+-Representation of a row of modules that can be moved down through the Robot, as blocks that can slide with the wall do. This makes up a key component of the melting algorithm.
 
 
 
@@ -188,63 +185,60 @@ Representation of a row of modules that can be moved down through the Robot, as 
 
 Edge
 
-A connection between two Nodes that can have some length to it, either expanded or contracted.
+-A connection between two Nodes that can have some length to it, either expanded or contracted.
 
 Graph
 
-A graph is a collection of Nodes and Edges (connection between the nodes), allowing us to represent both a graph of Modules and one of Units. The relational representation allows for the quick movement of edges and reconfiguration of modules and edges.
+-A graph is a collection of Nodes and Edges (connection between the nodes), allowing us to represent both a graph of Modules and one of Units. The relational representation allows for the quick movement of edges and reconfiguration of modules and edges.
 
 Grid
 
-The Grid is a spatial representation containing a width and a height and a 2d grid of Objects that makes use of Inheritance to print properly. We also use this Grid to find Modules that are close enough together to find a potential edge between or to determine relative location of Nodes quickly
-
+-The Grid is a spatial representation containing a width and a height and a 2d grid of Objects that makes use of Inheritance to print properly. We also use this Grid to find Modules that are close enough together to find a potential edge between or to determine relative location of Nodes quickly
 
 
 GridObject
 
-A grid object combines an Object, which will be either a Node (Unit/Module) or an Edge and its Coordinate position, where it will be stored in the Grid and drawn.
+-A grid object combines an Object, which will be either a Node (Unit/Module) or an Edge and its Coordinate position, where it will be stored in the Grid and drawn.
 
 Node
 
-Can be thought of as a Graph object. The Node is an abstract class that will be representative of either a unit or a module in the robot. The node has a constant number of Edges (in this case 4, one on each side of the square), which can be added to the Node in any direction.
+-Can be thought of as a Graph object. The Node is an abstract class that will be representative of either a unit or a module in the robot. The node has a constant number of Edges (in this case 4, one on each side of the square), which can be added to the Node in any direction.
 
 Unit
 
-A Unit extends a Node and represents the most basic building blocks of the robot. It just uses the four Edge connections from the nodes to represent the connections to potential neighboring Units.
+-A Unit extends a Node and represents the most basic building blocks of the robot. It just uses the four Edge connections from the nodes to represent the connections to potential neighboring Units.
 
 Module
 
-A Module also extends a Node and therefore can have connections between neighboring modules. It has it's four units contained in the representation and a set of the interior edges (those that don't connect to other modules) between the Units. A module also has the ability to enclose another Module within itself.
-
+-A Module also extends a Node and therefore can have connections between neighboring modules. It has it's four units contained in the representation and a set of the interior edges (those that don't connect to other modules) between the Units. A module also has the ability to enclose another Module within itself.
 
 
 Robot
 
-A robot combines all representations of the Robot, including a UnitGraph, a ModuleGraph, a UnitGrid, and a ModuleGrid. The ModuleGraph and UnitGraph are constant representations, where the others are updated and created relative to it.
+-A robot combines all representations of the Robot, including a UnitGraph, a ModuleGraph, a UnitGrid, and a ModuleGrid. The ModuleGraph and UnitGraph are constant representations, where the others are updated and created relative to it.
 
 State
 
-Represents a snapshot state of the Robot by capturing locations and objects at those locations, and can be exported to JSON.
+-Represents a snapshot state of the Robot by capturing locations and objects at those locations, and can be exported to JSON.
 
 **rutils**
 
 Coordinate
 
- A pair of integers that represents a Cartesian location
+-A pair of integers that represents a Cartesian location
 
 Direction
 
-Static class, which allows for operations on an integer direction, such as opposite, left, or right.
+-Static class, which allows for operations on an integer direction, such as opposite, left, or right.
 
 Pair
 
- A pair of objects
-
+-A pair of objects
 
 
 RobotStats
 
-A debug class that prints out some statistics about the number of connections and edge types in a Robot
+-A debug class that prints out some statistics about the number of connections and edge types in a Robot
 
 
 
@@ -254,13 +248,10 @@ We also provide some testing utility that makes it easy to define Robots, run mo
 
 The testing functions are mostly comprised in the static **TestHelper** class. The TestHelper class allows for the creation of a robot from an integer array. Each integer will represent a Module in the Robot and all neighboring integers will be connected (the robot can either be expanded or contracted depending on parameters). The Robot is produced to look the same, visually, as the definition of an integer would on the screen. For example:
 
- int[][] bot = {{1,0,1},
-
-          {1,0,1},
-
-          {1,1,1}};
-
- Robot r = TestHelper.makeBot(bot);
+    int[][] bot = {{1,0,1},
+                   {1,0,1},
+                   {1,1,1}};
+    Robot r = TestHelper.makeBot(bot);
 
 The above code will make a connected Robot out of 7 Modules in the shape of a u, looking exactly as it does in the code.
 
