@@ -24,7 +24,7 @@ A VNC client is needed to view the screen of the container created by docker. We
 
 ### 3. Get image
 
-This is the cool part. Docker hub enables upload of builds much like github enables upload and sharing of code. Once docker is installed simply run the command:
+This is the cool part. Docker hub enables upload of builds much like github enables upload and sharing of code. Once docker is installed simply run, in the Docker Quickstart Terminal, the command:
 
         docker pull atong01/mrs:latest
 
