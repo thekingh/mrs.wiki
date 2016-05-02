@@ -68,9 +68,11 @@ Overview
 
 Robot reconfiguration is most easily reasoned about and represented by macro movements at the Module level. For example, abstracting the units to the Module level:
 
-![](http://i.imgur.com/kTilqHA.png)![](http://i.imgur.com/E73Ncpw.png)
-
+![](http://i.imgur.com/kTilqHA.png)
 In this case the top Module can slide to the right using a constant number of moves. The moves consist of expansions and connections/disconnections of unit arms in the Module.
+
+![](http://i.imgur.com/E73Ncpw.png)
+This is an example of how some movements are defined. For, example the expanded and contracted slides are outlined above.
 
 In a robot with many modules, when possible macro motions will be run in parallel. Imagine a robot with a Module at one side that needs to slide down while one on the other side slides up. These movements need to be represented in parallel.
 
