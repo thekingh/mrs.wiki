@@ -1,5 +1,3 @@
-# mrs - Modular Robotics Simulation Install Instructions
-
 There are a few different ways to install this simulator.
 * Traditional installation of dependencies on Unix based OS
 * Docker based install
