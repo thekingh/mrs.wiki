@@ -16,3 +16,9 @@
   * " RESTART "  : reset the current state to zero
   * " SKIP (10) ": increment the current state by 10
 6. Click on "Elevator" or "Staircase" to demo the pre-built movement demos (make sure the current animation is paused!)
+
+##Input Screenshot:
+![](http://i.imgur.com/CHxaTEi.png)
+
+##Output Screenshot:
+![](http://i.imgur.com/nXcczLp.png)
