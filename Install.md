@@ -11,55 +11,61 @@ Overview:
 2. Compile code
 3. Install Processing to local machine
 
-# 1. Clone project code
+## 1. Clone project code
 
 First clone the MRS project from our github repo:
 
     git clone https://github.com/thekingh/mrs.git .
 
-# 2. Compile the code
+## 2. Compile the code
 
 Compilation of our code requires that your machine can compile and run Java code (of several different versions). This requires that your machine has [OpenJDK](http://openjdk.java.net/). 
 
 To compile the back-end code:
+
     cd [MRS Directory]
     cd src
     sh compile
 
 To compile the back-end code for the visualizer:
+
     cd [MRS Directory]
     cd src
     sh make_jar
 
-# 3. Install Processing
+## 3. Install Processing
 
 This is the fun part! If you're running a linux distro, your package manager may be able to handle this step for you. For example, if you are running Arch Linux, simply type:
-    sudo Pacman -S processing
+
+     sudo Pacman -S processing
 
 However, if you aren't blessed with the simplicity of a package manager, there's the old-fashioned, manual way:
-    * Download the latest version of Processing specific to your OS [here.](https://processing.org/download/?processing)
-    * untar the .gzip (tar -xvf [filename])
+* Download the latest version of Processing specific to your OS [here.](https://processing.org/download/?processing)
+* untar the .gzip (tar -xvf [filename])
 
 Linux:
-    * Add the folder the .gzip unpacked into to your path variable([simple tutorial](http://unix.stackexchange.com/questions/26047/how-to-correctly-add-a-path-to-path))
+* Add the folder the .gzip unpacked into to your path variable([simple tutorial](http://unix.stackexchange.com/questions/26047/how-to-correctly-add-a-path-to-path))
 
 Mac:
-    * Add processing to path variable: Processing.app/Contents/MacOS/Processing
-    * Open the processing app
-    * Type "install processing-java" in the help menu
+* Add processing to path variable: Processing.app/Contents/MacOS/Processing
+* Open the processing app
+* Type "install processing-java" in the help menu
 
 Vim Integration:
 If you're using Vim, there's a nice set of tools to make developing for Processing a little nicer:
-    * For syntax highlighting --> download [this](http://github.com/sophacles/vim-processing) and place in your ~/.vim/syntax folder (syntax might not exist, so make one if needed)
-    * Add the following two lines to your .vimrc to enable the syntax highlighting and running and compiling from within vim (type ':P' in Normal mode to launch a processing sketch):
+* For syntax highlighting --> download [this](http://github.com/sophacles/vim-processing) and place in your ~/.vim/syntax folder (syntax might not exist, so make one if needed)
+* Add the following two lines to your .vimrc to enable the syntax highlighting and running and compiling from within vim (type ':P' in Normal mode to launch a processing sketch):
+        
         au BufRead,BufNewFile *.pde  setf processing
         :command P :! processing-java --sketch=$PWD/ --output=temp --run --force
 
         autocmd BufNewFile,BufRead *.pde set makeprg=mkdir\ -p\ ./output\ &&\ processing-java\ --sketch=\"'pwd'\"\ --output=\"'pwd'\"/output\ --run\ --force
 
 Other editors:
+
 If you're using an editor that's not Vim, you can run a sketch by running the following on the command line (make sure you're in the same folder as the .pde you wish to run)
-    processing-java --sketch=$PWD/ --output=temp --run --force
+
+      processing-java --sketch=$PWD/ --output=temp --run --force
 
      
 ## Docker install
