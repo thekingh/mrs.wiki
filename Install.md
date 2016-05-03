@@ -54,7 +54,7 @@ Mac:
 Vim Integration:
 If you're using Vim, there's a nice set of tools to make developing for Processing a little nicer:
 * For syntax highlighting --> download [this](http://github.com/sophacles/vim-processing) and place in your ~/.vim/syntax folder (syntax might not exist, so make one if needed)
-* Add the following two lines to your .vimrc to enable the syntax highlighting and running and compiling from within vim (type ':P' in Normal mode to launch a processing sketch):
+* Add the following lines to your .vimrc to enable the syntax highlighting and running and compiling from within vim (type ':P' in Normal mode to launch a processing sketch):
         
         au BufRead,BufNewFile *.pde  setf processing
         :command P :! processing-java --sketch=$PWD/ --output=temp --run --force
