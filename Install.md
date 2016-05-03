@@ -67,7 +67,9 @@ If you're using an editor that's not Vim, you can run a sketch by running the fo
 
       processing-java --sketch=$PWD/ --output=temp --run --force
 
-     
+This process is rather long and tedious, so if that doesn't really appeal to you, check out the docker
+installation process below!
+
 ## Docker install
 Overview:
 
