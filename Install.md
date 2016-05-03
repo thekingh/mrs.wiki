@@ -11,13 +11,13 @@ Overview:
 2. Compile code
 3. Install Processing to local machine
 
-## 1. Clone project code
+### 1. Clone project code
 
 First clone the MRS project from our github repo:
 
     git clone https://github.com/thekingh/mrs.git .
 
-## 2. Compile the code
+### 2. Compile the code
 
 Compilation of our code requires that your machine can compile and run Java code (of several different versions). This requires that your machine has [OpenJDK](http://openjdk.java.net/). 
 
@@ -33,7 +33,7 @@ To compile the back-end code for the visualizer:
     cd src
     sh make_jar
 
-## 3. Install Processing
+### 3. Install Processing
 
 This is the fun part! If you're running a linux distro, your package manager may be able to handle this step for you. For example, if you are running Arch Linux, simply type:
 
